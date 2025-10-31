@@ -154,7 +154,7 @@ nav a:hover {
 
 .cta-button {
     background-color: #FFC20E;
-    color: #005EB8;
+    color: black;
     border: none;
     padding: 15px 30px;
     font-size: 18px;
@@ -239,7 +239,7 @@ nav a:hover {
     left: 50%;
     transform: translateX(-50%);
     background: #FFC20E;
-    color: #005EB8;
+    color: black;
     padding: 5px 15px;
     border-radius: 20px;
     font-weight: bold;
@@ -249,19 +249,19 @@ nav a:hover {
 .product-card h3 {
     font-size: 24px;
     margin-bottom: 15px;
-    color: #005EB8;
+    color: white;
 }
 
 .product-card p {
     margin-bottom: 20px;
-    color: #666;
+    color: white;
     line-height: 1.6;
 }
 
 .price {
     font-size: 28px;
     font-weight: bold;
-    color: #005EB8;
+    color: white;
     margin-bottom: 20px;
 }
 
