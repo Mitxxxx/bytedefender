@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - Byte Defender</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="left-section">
+                <div class="language-toggle">
+                    <span id="lang-id" class="active">ID</span> | <span id="lang-en">EN</span>
+                </div>
+                <div class="logo">
+                    <span class="logo-text">Byte Defender</span>
+                </div>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Ketik untuk mencari" data-id="Ketik untuk mencari" data-en="Type to search">
+            </div>
+            <div class="header-right">
+                <div class="icons">
+                    <span class="icon">📞</span>
+                    <span class="icon">📍</span>
+                    <div class="login-box">
+                        <span class="icon">🔒</span>
+                        <span data-id="Masuk" data-en="Log In">Masuk</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" data-id="Beranda" data-en="Home">Beranda</a></li>
+                <li><a href="product.html" data-id="Produk" data-en="Products">Produk</a></li>
+                <li><a href="#" data-id="Tentang Kami" data-en="About Us">Tentang Kami</a></li>
+                <li><a href="#" data-id="Kontak" data-en="Contact">Kontak</a></li>
+                <li><a href="#" data-id="Bantuan" data-en="Support">Bantuan</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="payment">
+        <div class="payment-content">
+            <h1 data-id="Pembayaran" data-en="Payment">Pembayaran</h1>
+            <form id="payment-form">
+                <input type="text" id="customer-name" placeholder="Nama Lengkap" data-id="Nama Lengkap" data-en="Full Name" required>
+                <input type="email" id="customer-email" placeholder="Email" data-id="Email" data-en="Email" required>
+                <select id="package-select" required>
+                    <option value="" disabled selected data-id="Pilih Paket" data-en="Select Package">Pilih Paket</option>
+                    <option value="basic" data-id="Paket Dasar - Rp 75.000/bulan" data-en="Basic Package - Rp 75.000/month">Paket Dasar - Rp 75.000/bulan</option>
+                    <option value="premium" data-id="Paket Premium - Rp 500.000/bulan" data-en="Premium Package - Rp 500.000/month">Paket Premium - Rp 500.000/bulan</option>
+                    <option value="enterprise" data-id="Paket Enterprise - Rp 4.500.000/bulan" data-en="Enterprise Package - Rp 4.500.000/month">Paket Enterprise - Rp 4.500.000/bulan</option>
+                </select>
+                <select id="payment-method" required>
+                    <option value="" disabled selected data-id="Pilih Metode Pembayaran" data-en="Select Payment Method">Pilih Metode Pembayaran</option>
+                    <option value="qris" data-id="QRIS" data-en="QRIS">QRIS</option>
+                    <option value="ewallet" data-id="E-Wallet (GoPay, OVO, Dana)" data-en="E-Wallet (GoPay, OVO, Dana)">E-Wallet (GoPay, OVO, Dana)</option>
+                    <option value="bank" data-id="Transfer Bank" data-en="Bank Transfer">Transfer Bank</option>
+                    <option value="credit" data-id="Kartu Kredit" data-en="Credit Card">Kartu Kredit</option>
+                </select>
+                <div id="credit-card-fields" style="display: none;">
+                    <input type="text" id="card-number" placeholder="Nomor Kartu Kredit" data-id="Nomor Kartu Kredit" data-en="Credit Card Number" required>
+                    <input type="text" id="expiry-date" placeholder="Tanggal Kadaluarsa (MM/YY)" data-id="Tanggal Kadaluarsa (MM/YY)" data-en="Expiry Date (MM/YY)" required>
+                    <input type="text" id="cvv" placeholder="CVV" data-id="CVV" data-en="CVV" required>
+                </div>
+                <button type="submit" data-id="Bayar Sekarang" data-en="Pay Now">Bayar Sekarang</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p data-id="© 2023 Byte Defender. Semua hak dilindungi." data-en="© 2023 Byte Defender. All rights reserved.">© 2023 Byte Defender. Semua hak dilindungi.</p>
+    </footer>
+
+    <!-- Payment Result Modal -->
+    <div id="payment-result-modal" class="modal-overlay">
+        <div class="modal-content payment-result-modal">
+            <div class="result-icon" id="result-icon"></div>
+            <h2 id="result-title"></h2>
+            <p id="result-message"></p>
+            <button class="result-button" id="result-button"></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Payment page specific script
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get URL parameters to pre-select package
+            const urlParams = new URLSearchParams(window.location.search);
+            const selectedPackage = urlParams.get('package');
+            if (selectedPackage) {
+                const packageSelect = document.getElementById('package-select');
+                packageSelect.value = selectedPackage;
+            }
+
+            // Payment method selection
+            const paymentMethodSelect = document.getElementById('payment-method');
+            const creditCardFields = document.getElementById('credit-card-fields');
+
+            paymentMethodSelect.addEventListener('change', function() {
+                if (this.value === 'credit') {
+                    creditCardFields.style.display = 'block';
+                } else {
+                    creditCardFields.style.display = 'none';
+                }
+            });
+
+            // Form submission
+            const paymentForm = document.getElementById('payment-form');
+            paymentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const paymentMethod = paymentMethodSelect.value;
+                const packageType = document.getElementById('package-select').value;
+                const customerName = document.getElementById('customer-name').value.trim();
+                const customerEmail = document.getElementById('customer-email').value.trim();
+
+                // Enhanced validation
+                if (!customerName) {
+                    alert(document.documentElement.lang === 'en' ? 'Please enter your full name.' : 'Harap masukkan nama lengkap Anda.');
+                    document.getElementById('customer-name').focus();
+                    return;
+                }
+                if (!customerEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
+                    alert(document.documentElement.lang === 'en' ? 'Please enter a valid email address.' : 'Harap masukkan alamat email yang valid.');
+                    document.getElementById('customer-email').focus();
+                    return;
+                }
+                if (!packageType) {
+                    alert(document.documentElement.lang === 'en' ? 'Please select a package.' : 'Harap pilih paket.');
+                    document.getElementById('package-select').focus();
+                    return;
+                }
+                if (!paymentMethod) {
+                    alert(document.documentElement.lang === 'en' ? 'Please select a payment method.' : 'Harap pilih metode pembayaran.');
+                    document.getElementById('payment-method').focus();
+                    return;
+                }
+
+                // Additional validation for credit card if selected
+                if (paymentMethod === 'credit') {
+                    const cardNumber = document.getElementById('card-number').value.trim();
+                    const expiryDate = document.getElementById('expiry-date').value.trim();
+                    const cvv = document.getElementById('cvv').value.trim();
+
+                    if (!cardNumber || cardNumber.length < 16) {
+                        alert(document.documentElement.lang === 'en' ? 'Please enter a valid credit card number.' : 'Harap masukkan nomor kartu kredit yang valid.');
+                        document.getElementById('card-number').focus();
+                        return;
+                    }
+                    if (!expiryDate || !/^\d{2}\/\d{2}$/.test(expiryDate)) {
+                        alert(document.documentElement.lang === 'en' ? 'Please enter expiry date in MM/YY format.' : 'Harap masukkan tanggal kadaluarsa dalam format MM/YY.');
+                        document.getElementById('expiry-date').focus();
+                        return;
+                    }
+                    if (!cvv || cvv.length < 3) {
+                        alert(document.documentElement.lang === 'en' ? 'Please enter a valid CVV.' : 'Harap masukkan CVV yang valid.');
+                        document.getElementById('cvv').focus();
+                        return;
+                    }
+                }
+
+                // Show loading state with progress indicator
+                const submitBtn = paymentForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.innerHTML = '<span class="spinner"></span> ' + (document.documentElement.lang === 'en' ? 'Processing Payment...' : 'Memproses Pembayaran...');
+                submitBtn.disabled = true;
+
+                // Disable form inputs during processing
+                const formInputs = paymentForm.querySelectorAll('input, select');
+                formInputs.forEach(input => input.disabled = true);
+
+                // Simulate payment processing with smooth progress
+                let progress = 0;
+                const progressInterval = setInterval(() => {
+                    progress += 10;
+                    if (progress >= 100) {
+                        clearInterval(progressInterval);
+                        // Payment always succeeds for demo purposes
+                        const encodedName = encodeURIComponent(customerName);
+                        const encodedEmail = encodeURIComponent(customerEmail);
+                        window.location.href = `payment-success.html?package=${packageType}&method=${paymentMethod}&name=${encodedName}&email=${encodedEmail}`;
+                    }
+                }, 200);
+
+                // Fallback timeout in case progress gets stuck
+                setTimeout(() => {
+                    clearInterval(progressInterval);
+                    const encodedName = encodeURIComponent(customerName);
+                    const encodedEmail = encodeURIComponent(customerEmail);
+                    window.location.href = `payment-success.html?package=${packageType}&method=${paymentMethod}&name=${encodedName}&email=${encodedEmail}`;
+                }, 3000);
+            });
+        });
+
+        // Function to show payment result modal
+        function showPaymentResult(success, paymentMethod, packageType, customerName, customerEmail) {
+            const modal = document.getElementById('payment-result-modal');
+            const icon = document.getElementById('result-icon');
+            const title = document.getElementById('result-title');
+            const message = document.getElementById('result-message');
+            const button = document.getElementById('result-button');
+            const isEnglish = document.documentElement.lang === 'en';
+
+            if (success) {
+                icon.innerHTML = '✓';
+                icon.className = 'result-icon success';
+                title.textContent = isEnglish ? 'Transaction Successful' : 'Transaksi Berhasil';
+                message.textContent = isEnglish ?
+                    `Your payment via ${paymentMethod.toUpperCase()} has been processed successfully.` :
+                    `Pembayaran Anda melalui ${paymentMethod.toUpperCase()} telah berhasil diproses.`;
+                button.textContent = isEnglish ? 'Continue' : 'Lanjutkan';
+                button.className = 'result-button success';
+            } else {
+                icon.innerHTML = '✗';
+                icon.className = 'result-icon failure';
+                title.textContent = isEnglish ? 'Payment Failed' : 'Pembayaran Gagal';
+                message.textContent = isEnglish ?
+                    `Your payment via ${paymentMethod.toUpperCase()} could not be processed. Please try again.` :
+                    `Pembayaran Anda melalui ${paymentMethod.toUpperCase()} tidak dapat diproses. Silakan coba lagi.`;
+                button.textContent = isEnglish ? 'Try Again' : 'Coba Lagi';
+                button.className = 'result-button failure';
+            }
+
+            modal.style.display = 'flex';
+
+            button.onclick = function() {
+                modal.style.display = 'none';
+                if (success) {
+                    // Redirect to payment success page on success with all form data
+                    const packageType = document.getElementById('package-select').value;
+                    const paymentMethod = paymentMethod;
+                    const customerName = encodeURIComponent(document.getElementById('customer-name').value);
+                    const customerEmail = encodeURIComponent(document.getElementById('customer-email').value);
+                    window.location.href = `payment-success.html?package=${packageType}&method=${paymentMethod}&name=${customerName}&email=${customerEmail}`;
+                } else {
+                    // Reset form on failure
+                    document.getElementById('payment-form').reset();
+                    document.getElementById('credit-card-fields').style.display = 'none';
+                }
+            };
+        }
+    </script>
+</body>
+</html>

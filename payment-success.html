@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran Berhasil - Byte Defender</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="left-section">
+                <div class="language-toggle">
+                    <span id="lang-id" class="active">ID</span> | <span id="lang-en">EN</span>
+                </div>
+                <div class="logo">
+                    <span class="logo-text">Byte Defender</span>
+                </div>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Ketik untuk mencari" data-id="Ketik untuk mencari" data-en="Type to search">
+            </div>
+            <div class="header-right">
+                <div class="icons">
+                    <span class="icon">📞</span>
+                    <span class="icon">📍</span>
+                    <div class="login-box">
+                        <span class="icon">🔒</span>
+                        <span data-id="Masuk" data-en="Log In">Masuk</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" data-id="Beranda" data-en="Home">Beranda</a></li>
+                <li><a href="product.html" data-id="Produk" data-en="Products">Produk</a></li>
+                <li><a href="#" data-id="Tentang Kami" data-en="About Us">Tentang Kami</a></li>
+                <li><a href="#" data-id="Kontak" data-en="Contact">Kontak</a></li>
+                <li><a href="#" data-id="Bantuan" data-en="Support">Bantuan</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="payment-success">
+        <div class="success-content">
+            <div class="success-icon">
+                <div class="checkmark">✓</div>
+            </div>
+            <h1 data-id="Pembayaran Berhasil!" data-en="Payment Successful!">Pembayaran Berhasil!</h1>
+            <p data-id="Terima kasih atas pembayaran Anda. Paket antivirus Anda telah diaktifkan." data-en="Thank you for your payment. Your antivirus package has been activated.">
+                Terima kasih atas pembayaran Anda. Paket antivirus Anda telah diaktifkan.
+            </p>
+
+            <div class="success-details">
+                <div class="detail-item">
+                    <span class="detail-label" data-id="Nomor Transaksi:" data-en="Transaction Number:">Nomor Transaksi:</span>
+                    <span class="detail-value" id="transaction-number">#BD-2024-001</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label" data-id="Paket:" data-en="Package:">Paket:</span>
+                    <span class="detail-value" id="package-name">Paket Premium</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label" data-id="Metode Pembayaran:" data-en="Payment Method:">Metode Pembayaran:</span>
+                    <span class="detail-value" id="payment-method">QRIS</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label" data-id="Tanggal:" data-en="Date:">Tanggal:</span>
+                    <span class="detail-value" id="transaction-date">2024-01-15</span>
+                </div>
+            </div>
+
+            <div class="success-actions">
+                <button class="cta-button primary" onclick="downloadReceipt()" data-id="Unduh Kwitansi" data-en="Download Receipt">Unduh Kwitansi</button>
+                <button class="cta-button secondary" onclick="goToDashboard()" data-id="Ke Dashboard" data-en="Go to Dashboard">Ke Dashboard</button>
+            </div>
+
+            <div class="next-steps">
+                <h3 data-id="Langkah Selanjutnya" data-en="Next Steps">Langkah Selanjutnya</h3>
+                <ul>
+                    <li data-id="Periksa email Anda untuk instruksi instalasi" data-en="Check your email for installation instructions">Periksa email Anda untuk instruksi instalasi</li>
+                    <li data-id="Unduh aplikasi Byte Defender dari website resmi" data-en="Download Byte Defender app from our official website">Unduh aplikasi Byte Defender dari website resmi</li>
+                    <li data-id="Aktifkan perlindungan real-time untuk keamanan maksimal" data-en="Enable real-time protection for maximum security">Aktifkan perlindungan real-time untuk keamanan maksimal</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p data-id="© 2023 Byte Defender. Semua hak dilindungi." data-en="© 2023 Byte Defender. All rights reserved.">© 2023 Byte Defender. Semua hak dilindungi.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Payment success page specific script
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get URL parameters to populate success details
+            const urlParams = new URLSearchParams(window.location.search);
+            const packageType = urlParams.get('package') || 'premium';
+            const paymentMethod = urlParams.get('method') || 'qris';
+            const customerName = decodeURIComponent(urlParams.get('name') || 'Pelanggan');
+            const customerEmail = decodeURIComponent(urlParams.get('email') || 'email@example.com');
+
+            // Set customer name in welcome message
+            const welcomeMessage = document.querySelector('.success-content > p');
+            const isEnglish = document.documentElement.lang === 'en';
+            if (isEnglish) {
+                welcomeMessage.textContent = `Thank you for your payment, ${customerName}. Your antivirus package has been activated.`;
+            } else {
+                welcomeMessage.textContent = `Terima kasih atas pembayaran Anda, ${customerName}. Paket antivirus Anda telah diaktifkan.`;
+            }
+
+            // Set package name
+            const packageNames = {
+                'basic': 'Paket Dasar',
+                'premium': 'Paket Premium',
+                'enterprise': 'Paket Enterprise'
+            };
+            document.getElementById('package-name').textContent = packageNames[packageType] || 'Paket Premium';
+
+            // Set payment method
+            const paymentMethodNames = {
+                'qris': 'QRIS',
+                'ewallet': 'E-Wallet',
+                'bank': 'Transfer Bank',
+                'credit': 'Kartu Kredit'
+            };
+            document.getElementById('payment-method').textContent = paymentMethodNames[paymentMethod] || 'QRIS';
+
+            // Set transaction date
+            const today = new Date();
+            const dateString = today.toISOString().split('T')[0];
+            document.getElementById('transaction-date').textContent = dateString;
+
+            // Generate transaction number based on customer data
+            const nameInitials = customerName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+            const transactionNumber = 'BD-' + new Date().getFullYear() + nameInitials + '-' + String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+            document.getElementById('transaction-number').textContent = transactionNumber;
+        });
+
+        // Function to download receipt (placeholder)
+        function downloadReceipt() {
+            alert(document.documentElement.lang === 'en' ?
+                'Receipt download feature will be available soon!' :
+                'Fitur unduh kwitansi akan segera tersedia!');
+        }
+
+        // Function to go to dashboard (placeholder)
+        function goToDashboard() {
+            alert(document.documentElement.lang === 'en' ?
+                'Dashboard feature will be available soon!' :
+                'Fitur dashboard akan segera tersedia!');
+        }
+    </script>
+</body>
+</html>

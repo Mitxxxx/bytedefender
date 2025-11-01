@@ -51,22 +51,22 @@
                 <div class="product-card" style="background-image: url('images/1.png'); background-size: cover; background-position: center; color: white; font-family: 'Arial Black', sans-serif;">
                     <h3 data-id="Paket Dasar" data-en="Basic Package">Paket Dasar</h3>
                     <p data-id="Perlindungan dasar dari virus dan malware" data-en="Basic protection from viruses and malware">Perlindungan dasar dari virus dan malware</p>
-                    <div class="price" data-id="Rp 50.000/bulan" data-en="$10/month">Rp 50.000/bulan</div>
-                    <button class="cta-button" data-id="Pilih Paket" data-en="Choose Package">Pilih Paket</button>
+                    <div class="price" data-id="Rp 75.000/bulan" data-en="$15/month">Rp 75.000/bulan</div>
+                    <button class="cta-button" onclick="selectPackage('basic')" data-id="Pilih Paket" data-en="Choose Package">Pilih Paket</button>
                 </div>
 
                 <div class="product-card featured" style="background-image: url('images/3.png'); background-size: cover; background-position: center; color: white; font-family: 'Arial Black', sans-serif;">
                     <h3 data-id="Paket Premium" data-en="Premium Package">Paket Premium</h3>
                     <p data-id="Perlindungan lengkap dengan monitoring 24/7" data-en="Complete protection with 24/7 monitoring">Perlindungan lengkap dengan monitoring 24/7</p>
-                    <div class="price" data-id="Rp 150.000/bulan" data-en="$30/month">Rp 150.000/bulan</div>
-                    <button class="cta-button" data-id="Pilih Paket" data-en="Choose Package">Pilih Paket</button>
+                    <div class="price" data-id="Rp 500.000/bulan" data-en="$100/month">Rp 500.000/bulan</div>
+                    <button class="cta-button" onclick="selectPackage('premium')" data-id="Pilih Paket" data-en="Choose Package">Pilih Paket</button>
                 </div>
 
                 <div class="product-card" style="background-image: url('images/2.png'); background-size: cover; background-position: center; color: white; font-family: 'Arial Black', sans-serif;">
                     <h3 data-id="Paket Enterprise" data-en="Enterprise Package">Paket Enterprise</h3>
                     <p data-id="Solusi khusus untuk perusahaan besar" data-en="Specialized solution for large companies">Solusi khusus untuk perusahaan besar</p>
-                    <div class="price" data-id="Rp 500.000/bulan" data-en="$100/month">Rp 500.000/bulan</div>
-                    <button class="cta-button" data-id="Hubungi Kami" data-en="Contact Us">Hubungi Kami</button>
+                    <div class="price" data-id="Rp 4.500.000/bulan" data-en="$900/month">Rp 4.500.000/bulan</div>
+                    <button class="cta-button" onclick="selectPackage('enterprise')" data-id="Pilih Paket" data-en="Choose Package">Pilih Paket</button>
                 </div>
             </div>
         </div>
@@ -76,6 +76,15 @@
         <p data-id="© 2023 Byte Defender. Semua hak dilindungi." data-en="© 2023 Byte Defender. All rights reserved.">© 2023 Byte Defender. Semua hak dilindungi.</p>
     </footer>
 
+
+
     <script src="script.js"></script>
+    <script>
+        // Function to handle package selection and redirect to payment page
+        function selectPackage(packageType) {
+            // Redirect to payment page with package parameter
+            window.location.href = `payment.html?package=${packageType}`;
+        }
+    </script>
 </body>
 </html>

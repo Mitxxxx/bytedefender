@@ -11,7 +11,7 @@
         <div class="header-top">
             <div class="left-section">
                 <div class="language-toggle">
-                    <span id="lang-id" class="active">ID</span> | <span id="lang-en">EN</span>
+                    <button id="lang-id" class="active">ID</button> | <button id="lang-en">EN</button>
                 </div>
                 <div class="logo">
                     <span class="logo-text">Byte Defender</span>
@@ -47,7 +47,7 @@
             <div class="hero-text">
                 <h1 data-id="Lindungi Website Anda dari Serangan Virus" data-en="Protect Your Website from Virus Attacks">Lindungi Website Anda dari Serangan Virus</h1>
                 <p data-id="Byte Defender menawarkan solusi anti-virus terdepan untuk melindungi situs web Anda dari ancaman malware, virus, dan serangan siber lainnya." data-en="Byte Defender offers cutting-edge anti-virus solutions to protect your website from malware, viruses, and other cyber threats.">Byte Defender menawarkan solusi anti-virus terdepan untuk melindungi situs web Anda dari ancaman malware, virus, dan serangan siber lainnya.</p>
-                <button class="cta-button" data-id="Pelajari Lebih Lanjut" data-en="Learn More">Pelajari Lebih Lanjut</button>
+                <button class="cta-button" data-id="Pelajari Lebih Lanjut" data-en="Learn More" id="learn-more-btn">Pelajari Lebih Lanjut</button>
             </div>
             <div class="hero-visual">
                 <img src="images/bdf.png" alt="Website Protection Mockup" class="mockup-image">
@@ -55,9 +55,40 @@
         </div>
     </section>
 
+    <section class="features">
+        <div class="features-container">
+            <div class="feature-column left">
+                <img src="images/1.png" alt="Phone Mockup 1" class="phone-mockup">
+                <p data-id="Penetration Testing (Pentest) – Menguji keamanan sistem Anda dari sudut pandang hacker. Network Security Audit – Audit keamanan jaringan untuk menemukan celah kerentanan." data-en="Penetration Testing (Pentest) – Testing your system security from a hacker's perspective. Network Security Audit – Network security audit to find vulnerabilities.">Penetration Testing (Pentest) – Menguji keamanan sistem Anda dari sudut pandang hacker. Network Security Audit – Audit keamanan jaringan untuk menemukan celah kerentanan.</p>
+            </div>
+            <div class="feature-column middle">
+                <img src="images/2.png" alt="Phone Mockup 2" class="phone-mockup">
+                <p data-id="Data Recovery & Backup Protection – Perlindungan dan pemulihan data penting. Incident Response – Tanggap darurat jika terjadi serangan siber." data-en="Data Recovery & Backup Protection – Protection and recovery of important data. Incident Response – Emergency response in case of cyber attacks.">Data Recovery & Backup Protection – Perlindungan dan pemulihan data penting. Incident Response – Tanggap darurat jika terjadi serangan siber.</p>
+            </div>
+            <div class="feature-column right">
+                <img src="images/3.png" alt="Phone Mockup 3" class="phone-mockup">
+                <p data-id="Cyber Threat Intelligence – Analisis ancaman terkini dan pencegahannya. Security Awareness Training – Edukasi keamanan digital untuk individu maupun perusahaan. Managed Firewall & Endpoint Security – Pemantauan keamanan 24/7." data-en="Cyber Threat Intelligence – Analysis of current threats and their prevention. Security Awareness Training – Digital security education for individuals and companies. Managed Firewall & Endpoint Security – 24/7 security monitoring.">Cyber Threat Intelligence – Analisis ancaman terkini dan pencegahannya. Security Awareness Training – Edukasi keamanan digital untuk individu maupun perusahaan. Managed Firewall & Endpoint Security – Pemantauan keamanan 24/7.</p>
+            </div>
+        </div>
+        <div class="features-title">
+            <h2>Protecting Every Byte, Defending Your Future</h2>
+            <p>Jasa Keamanan Siber (Cyber Security Services)</p>
+            <img src="images/byte-defender-banner.png" alt="Byte Defender Banner" class="banner-image">
+        </div>
+    </section>
+
     <footer>
         <p data-id="© 2023 Byte Defender. Semua hak dilindungi." data-en="© 2023 Byte Defender. All rights reserved.">© 2023 Byte Defender. Semua hak dilindungi.</p>
     </footer>
+
+    <!-- Modal HTML -->
+    <div id="modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Terima Kasih!</h2>
+            <p>Terima kasih telah mengklik tombol "Pelajari Lebih Lanjut". Kami akan segera menghubungi Anda dengan informasi lebih lanjut tentang layanan keamanan siber kami.</p>
+            <button class="close-modal">Tutup</button>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
